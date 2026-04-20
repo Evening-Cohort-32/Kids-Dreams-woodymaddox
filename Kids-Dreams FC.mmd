@@ -1,0 +1,32 @@
+flowchart TD
+    Start([Page Loads]) --> LoadMainJS[Load main.js]
+    
+    LoadMainJS --> ImportP[Import Pairings.js]
+    LoadMainJS --> ImportC[Import CelebrityList.js]
+    LoadMainJS --> ImportK[Import Kids.js]
+    
+    ImportP --> PairingInit["Pairings Module:<br/>- getChildren<br/>- getCelebrities<br/>- Define Pairings fn"]
+    ImportC --> CelebInit["CelebrityList Module:<br/>- getCelebrities<br/>- Define Celebrities fn<br/>- Attach click listener"]
+    ImportK --> KidsInit["Kids Module:<br/>- getChildren<br/>- Define Kids fn<br/>- Attach click listener"]
+    
+    PairingInit --> MainExec[Execute main.js<br/>Get container element]
+    CelebInit --> MainExec
+    KidsInit --> MainExec
+    
+    MainExec --> GenHTML["Generate HTML:<br/>- Call Pairings fn<br/>- Call Celebrities fn<br/>- Call Kids fn"]
+    
+    GenHTML --> Combine["Create application<br/>HTML template"]
+    Combine --> RenderDOM["Render innerHTML<br/>to container"]
+    RenderDOM --> PageReady([Page Ready<br/>Event Listeners Active])
+    
+    PageReady --> UserAction{User<br/>Clicks<br/>Element?}
+    
+    UserAction -->|Clicks Celebrity| CheckType1{data-type ==<br/>celebrity?}
+    CheckType1 -->|Yes| CelebAlert["Show Alert:<br/>Name plays Sport"]
+    CelebAlert --> UserAction
+    
+    UserAction -->|Clicks Kid| CheckType2{data-type ==<br/>child?}
+    CheckType2 -->|Yes| KidAlert["Show Alert:<br/>Kid's Wish"]
+    KidAlert --> UserAction
+    
+    UserAction -->|Other clicks| UserAction

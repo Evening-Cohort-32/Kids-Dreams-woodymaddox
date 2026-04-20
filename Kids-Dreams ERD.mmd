@@ -1,0 +1,16 @@
+erDiagram
+    CELEBRITIES ||--o{ CHILDREN : "pairs with"
+    
+    CELEBRITIES {
+        int id PK
+        string name
+        string email
+        string sport
+    }
+    
+    CHILDREN {
+        int id PK
+        string name
+        int celebrityId FK
+        string wish
+    }

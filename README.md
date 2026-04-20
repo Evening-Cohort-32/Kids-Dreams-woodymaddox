@@ -9,9 +9,10 @@ Time to assess how well you have learned to use the debugging tools in Chrome De
 1. When the kid name is clicked, it should display their wish.
 1. When the celebrity name is clicked, it should display their sport.
 1. The pairings list should should contain the pairing in the following format.
-    ```html
-    {child name} will be making memories with {celebrity name}, a {celebrity sport} star, by {child wish}
-    ```
+   ```html
+   {child name} will be making memories with {celebrity name}, a {celebrity
+   sport} star, by {child wish}
+   ```
 
 Below is an animation showing how the application should look when complete and how the event listeners should work.
 
@@ -35,10 +36,27 @@ Make sure your Developer Tools are open at all times while working on this proje
 Before you click the "Complete Assessment" button on the Learning Platform, add your answers below each question and make a commit.
 
 1. When a child is clicked on in the browser, which module contains the code that will execute on that event happening? Can you explain the algorithm of that logic?
-   > Your answer here
+   Your answer here
+   > Kids.js contains an eventlistener to handle clicking on the kids.
+   > The event listener is set up to listen for a click on an element with the dataset "child". When it happens it executes the code in the brackets which in this case is an alert message.
 2. In the **Pairings** module, why must the `findCelebrityMatch()` function be invoked inside the `for..of` loop that iterates the kids array?
-   > Your answer here
+
+   > A single loop can only move through one list at time. The kids and celebs arent lined up in the same order so you have to scan to find them. Every kid needs a fresh scan of the celebrity list. The outer loop goes through the kids one at a time. The inner loop goes through all celebrities looking for the match with that kid. So its saying heres the next kid that needs a match then the second loop scans and pairs it.
+
 3. In the **CelebrityList** module, can you describe how the name of the sport that the celebrity plays can be displayed in the window alert text?
-   > Your answer here
+
+   Your answer here
+
+   > By targeting the data-sport state thats assigned to the celebrity sport
+
 4. Can you describe, in detail, the algorithm that is in the `main` module?
-   > Your answer here
+
+   Your answer here
+
+   > Functions - Pairings , Celebrities , and kids are imported at the top of the page.
+
+   > mainContainer- The DOM is targeted by looking for an element with the ID "container"
+
+   > applicationHTML - An HTML String is created with the overall HTML layout. Inside the layout the functions are called which display their own HTML inside the layout.
+
+   > mainContainer.innerHTML = applicationHTML - renders the code on the screen

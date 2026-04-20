@@ -1,16 +1,100 @@
+/* Make-A-Wish Sports Theme */
+@import url("https://googleapis.com");
+
+body {
+  background-color: #005696; /* Signature MAW Blue */
+  background-image: radial-gradient(#0076cc 1px, transparent 1px);
+  background-size: 20px 20px; /* Subtle jersey mesh texture */
+  font-family: "Roboto", sans-serif;
+  color: #fff;
+  padding: 20px;
+}
+
+h1 {
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: 4rem;
+  text-align: center;
+  color: #ffd700; /* Gold for Champions */
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0px #003a66;
+  border-bottom: 5px solid #fff;
+  display: table;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+}
+
+/* Stadium Card Layout */
 .details {
-    display: flex;
-    justify-content: space-evenly;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
 }
 
 .detail--column {
-    flex-basis: 24%;
-    margin: 0 2rem;
-    padding: 0.5rem 4rem;
-    border: 1px dotted rgb(61, 129, 196);
+  background: #fff;
+  color: #333;
+  border-radius: 0; /* Boxy stadium look */
+  border: 4px solid #003a66;
+  padding: 20px;
+  box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.2);
+  position: relative;
 }
 
-.pairings {
-    padding: 1rem 5rem;
+/* Varsity Header Style */
+.detail--column h2 {
+  font-family: "Big Shoulders Display", sans-serif;
+  background: #005696;
+  color: #fff;
+  margin: -20px -20px 20px -20px;
+  padding: 10px;
+  text-align: center;
+  font-size: 2rem;
+  letter-spacing: 2px;
 }
 
+/* Kids' Section - Home Team */
+.details__kids {
+  border-top: 10px solid #0076cc;
+}
+
+/* Celebrities' Section - MVPs */
+.details__celebrities {
+  border-top: 10px solid #ffd700;
+}
+
+/* Pairings - The Scoreboard */
+.assignments {
+  background: #222; /* Dark Scoreboard background */
+  border: 8px double #444;
+  padding: 30px;
+  text-align: center;
+  border-radius: 15px;
+  color: #fff;
+}
+
+.assignments h2 {
+  font-family: "Big Shoulders Display", sans-serif;
+  color: #00ff41; /* Neon Scoreboard Green */
+  font-size: 2.5rem;
+  text-transform: uppercase;
+}
+
+/* Item Lists - Looking like a Roster */
+li {
+  list-style: none;
+  padding: 10px;
+  border-bottom: 1px dashed #ccc;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Responsive Playbook */
+@media (max-width: 800px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 2.5rem;
+  }
+}
